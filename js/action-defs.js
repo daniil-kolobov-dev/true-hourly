@@ -1,7 +1,7 @@
 import {trueHourly} from './calc.js';
 const s={type:'string',maxLength:45}, d={type:'string',format:'date'}, version={type:'integer',minimum:0}, n=(max,min=0)=>({type:'number',minimum:min,maximum:max});
 const schema=(properties,required=Object.keys(properties))=>({type:'object',properties,required,additionalProperties:false});
-const offer={pay:n(10000),hours:n(24,.02),routeMiles:n(1500),commuteMiles:n(500),commuteMinutes:n(600),overrunMinutes:n(600),date:d,time:{type:'string',pattern:'^([01]\\d|2[0-3]):[0-5]\\d$'},station:s};
+const offer={pay:n(10000),hours:n(24,.02),routeMiles:n(1500),commuteMiles:n(500),commuteMinutes:n(600),overrunMinutes:n(600),date:d,time:{type:'string',minLength:5,maxLength:5,description:'24-hour local time HH:MM.'},station:s};
 const required=['pay','hours','routeMiles','date','time'];
 const config={mode:{type:'string',enum:['actual','irs']},irsCents:n(400),mpg:n(300,1),gasPrice:n(30),maintenance:n(400),depreciation:n(400),floor:n(10000),taxPercent:n(100),taxablePercent:n(100)};
 export const publicAction={name:'compute_true_hourly',description:'Compute an anonymous offer from explicit mileage-rate and shift inputs. No saved data.',effect:'read',inputSchema:schema({pay:offer.pay,hours:offer.hours,routeMiles:offer.routeMiles,commuteMiles:offer.commuteMiles,commuteMinutes:offer.commuteMinutes,overrunMinutes:offer.overrunMinutes,irsCents:config.irsCents},['pay','hours','routeMiles','irsCents']),execute:({irsCents,...arg})=>{

@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import {registerActions} from '../site-actions.js';
 import {registerActions as bridge} from '../bridge/bridge-actions.js';
 import {App} from '../app.js';
+import {ActionRegistry} from '../runtime/actions.js';
+test('toolkit accepts local catalog schemas',()=>{const a=new ActionRegistry(), scope={base:'https://fixture.invalid',network:'true_hourly'};registerActions({register:d=>a.register(scope,d)});assert.equal(a.catalog(scope).length,15);});
 const collect=reg=>{const a=[];reg({register:d=>a.push(d)});return a;};
 const local=collect(registerActions), find=n=>local.find(x=>x.name===n);
 test('catalog matches manifest, with every mutation marked for review',()=>{const m=JSON.parse(fs.readFileSync(new URL('../agent-manifest.json',import.meta.url)));assert.deepEqual(local.map(x=>x.name),m.actions.agentTools);assert.ok(local.every(x=>['read','irreversible'].includes(x.effect)));for(const x of local.filter(x=>x.effect==='irreversible'))assert.ok(x.inputSchema.required.includes('expectedVersion'));});
