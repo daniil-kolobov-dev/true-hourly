@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "true_hourly",
+  "front_man": "shift_desk",
+  "available": false,
+  "reason": "Static site actions only."
+}

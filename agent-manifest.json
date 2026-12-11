@@ -1,0 +1,92 @@
+{
+  "brand": "True Hourly",
+  "networks": [
+    {
+      "name": "true_hourly",
+      "front_man": "shift_desk",
+      "hocon": "./true_hourly.network.json",
+      "description": "Read real earnings, compare offers and plan delivery blocks.",
+      "tags": [
+        "agentified-website",
+        "driver-tools"
+      ],
+      "sample_queries": [
+        "Compare my saved shifts.",
+        "What is the regular fuel price in the Midwest?",
+        "What is a typical AM block at the sample station?",
+        "Accept a delivery shift for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://daniil-kolobov-dev.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only publisher-listed peer origins; no user links."
+  },
+  "theme": {
+    "primary": "#276141"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "compute_true_hourly",
+      "get_state",
+      "compute_offer",
+      "compute_draft",
+      "compare_offers",
+      "plan_week",
+      "ledger_summary",
+      "check_delete",
+      "add_offer",
+      "update_offer",
+      "set_vehicle_costs",
+      "set_floor",
+      "log_block",
+      "delete_ledger_entries",
+      "clear_all_data"
+    ]
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "true_hourly",
+        "front_man": "shift_desk",
+        "aliases": [
+          "true_hourly",
+          "shift_desk"
+        ],
+        "url": "true_hourly"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "true_hourly",
+    "front_man": "shift_desk",
+    "available": false,
+    "reason": "Static site actions only."
+  }
+}

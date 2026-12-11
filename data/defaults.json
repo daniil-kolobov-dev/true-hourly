@@ -1,0 +1,51 @@
+{
+  "irs": {
+    "retrievedAt": "2026-12-11",
+    "rates": [
+      {
+        "from": "2026-01-01",
+        "to": "2026-06-30",
+        "centsPerMile": 72.5,
+        "source": "https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents"
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-12-31",
+        "centsPerMile": 76,
+        "source": "https://www.irs.gov/irb/2026-29_irb"
+      }
+    ],
+    "tax": {
+      "taxPercent": 15.3,
+      "taxablePercent": 92.35,
+      "source": "https://www.irs.gov/taxtopics/tc554",
+      "retrievedAt": "2026-12-11"
+    }
+  },
+  "gasoline": {
+    "source": "https://www.eia.gov/petroleum/gasdiesel/",
+    "retrievedAt": "2026-12-11",
+    "observed": "2026-12-07",
+    "unit": "USD per gallon; regular, taxes included",
+    "regions": {
+      "U.S.": 3.464,
+      "East Coast": 3.425,
+      "New England": 3.511,
+      "Central Atlantic": 3.704,
+      "Lower Atlantic": 3.232,
+      "Midwest": 3.166,
+      "Gulf Coast": 3.003,
+      "Rocky Mountain": 3.26,
+      "West Coast": 4.614,
+      "West Coast less California": 4.037
+    }
+  },
+  "referenceVehicle": {
+    "year": 2017,
+    "make": "Toyota",
+    "model": "Prius",
+    "mpg": 52,
+    "source": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+    "retrievedAt": "2026-12-11"
+  }
+}

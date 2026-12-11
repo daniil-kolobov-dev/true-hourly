@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "true_hourly"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

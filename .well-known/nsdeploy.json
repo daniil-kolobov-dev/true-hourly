@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "true_hourly",
+      "front_man": "shift_desk",
+      "aliases": [
+        "true_hourly",
+        "shift_desk"
+      ],
+      "url": "true_hourly"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "site": "https://daniil-kolobov-dev.github.io/true-hourly/",
+  "callerSite": "https://daniil-kolobov-dev.github.io/true-hourly/",
+  "peers": {
+    "https://daniil-kolobov-dev.github.io/mile-cost-desk/mile_cost_desk": "Mile Cost Desk",
+    "https://daniil-kolobov-dev.github.io/station-desk/station_desk": "Station Desk"
+  },
+  "issueUrl": "https://github.com/daniil-kolobov-dev/station-desk/issues/new"
+}

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {registerActions} from '../site-actions.js';
+import {registerActions as bridge} from '../bridge/bridge-actions.js';
+import {App} from '../app.js';
+const collect=reg=>{const a=[];reg({register:d=>a.push(d)});return a;};
+const local=collect(registerActions), find=n=>local.find(x=>x.name===n);
+test('catalog matches manifest, with every mutation marked for review',()=>{const m=JSON.parse(fs.readFileSync(new URL('../agent-manifest.json',import.meta.url)));assert.deepEqual(local.map(x=>x.name),m.actions.agentTools);assert.ok(local.every(x=>['read','irreversible'].includes(x.effect)));for(const x of local.filter(x=>x.effect==='irreversible'))assert.ok(x.inputSchema.required.includes('expectedVersion'));});
+test('public bridge does not expose the driver data or mutations',()=>{const [a,...rest]=collect(bridge);assert.deepEqual(rest,[]);assert.equal(a.name,'compute_true_hourly');assert.deepEqual(a.callerOrigins,['*']);assert.equal(a.effect,'read');assert.equal(a.execute({pay:45,hours:2,routeMiles:20,irsCents:76}).hourly,14.9);});
+test('grounded compute/refusal and writes require current review version',()=>{const version=App.page.state().version;const save=find('add_offer').execute({pay:75,hours:2,routeMiles:20,date:'2026-12-11',time:'09:00',expectedVersion:version});assert.equal(save.ok,true);assert.equal(find('compute_offer').execute({offerId:save.id}).hourly,29.9);assert.equal(find('set_floor').execute({floor:99,expectedVersion:version}).ok,false);assert.equal(find('compute_offer').execute({offerId:'unknown'}).ok,false);});
