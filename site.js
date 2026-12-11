@@ -56,8 +56,9 @@ async function preview(rawResolve, name, request){
   if(!entry)throw Error('Expected public read not found.');
   const args=name==='mile_cost_desk'?{region:'Midwest'}:{shift:'AM'};
   const plan=engine.actions.prepare({kind:'action',action:entry.ref,arguments:args});
-  const [receipt]=await engine.actions.execute(plan,()=>false,crypto.randomUUID());const r=receipt.result;
-  if(receipt.status!=='succeeded'||!r||r.ok===false)throw Error(receipt.error??r?.reason??'Public read unavailable.');
+  const receipts=await engine.actions.execute(plan,items=>items.length===1&&items[0].effect==='read'&&items[0].origin===new URL(peer.url).origin,crypto.randomUUID());
+  const receipt=receipts?.[0], r=receipt?.result;
+  if(receipt?.status!=='succeeded'||!r||r.ok===false)throw Error(receipt?.error??r?.reason??'Public read unavailable.');
   $('#peer-status').textContent=`${peer.label} · ${name} validated · no model used`;
   if(name==='mile_cost_desk')$('#peer-result').textContent=`${r.region} regular fuel: $${r.usdPerGallon.toFixed(3)}/gal · week of ${r.observed}.`;
   else{
