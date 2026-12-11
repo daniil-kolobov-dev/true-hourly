@@ -24,12 +24,13 @@
     "mock": false
   },
   "allowed_peers": [
-    "https://daniil-kolobov-dev.github.io"
+    "https://mile-cost-desk.github.io",
+    "https://station-desk.github.io"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Only publisher-listed peer origins; no user links."
+    "note": "Only publisher-listed peer origins after visitor approval; no user-supplied links."
   },
   "theme": {
     "primary": "#276141"

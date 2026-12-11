@@ -60,7 +60,7 @@
       },
       "instructions": "{grounding_rules}\nCall mile_cost_desk with exactly Business mileage rate, Fuel price: Midwest (or another named U.S. region), or Vehicle MPG: 2017 Toyota Prius. No other free text. Return only grounded facts.",
       "tools": [
-        "https://daniil-kolobov-dev.github.io/mile-cost-desk/mile_cost_desk"
+        "https://mile-cost-desk.github.io/mile_cost_desk"
       ]
     },
     {
@@ -82,12 +82,12 @@
       },
       "instructions": "{grounding_rules}\nCall station_desk with exactly Typical block: AM, Typical block: PM, Public station facts, or when the visitor asks, Open observation form. Never collect private data.",
       "tools": [
-        "https://daniil-kolobov-dev.github.io/station-desk/station_desk"
+        "https://station-desk.github.io/station_desk"
       ]
     }
   ],
   "link_labels": {
-    "https://daniil-kolobov-dev.github.io/mile-cost-desk/mile_cost_desk": "Mile Cost Desk",
-    "https://daniil-kolobov-dev.github.io/station-desk/station_desk": "Station Desk"
+    "https://mile-cost-desk.github.io/mile_cost_desk": "Mile Cost Desk",
+    "https://station-desk.github.io/station_desk": "Station Desk"
   }
 }

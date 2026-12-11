@@ -1,6 +1,9 @@
 {
   "version": 1,
   "networks": {
-    "true_hourly": {}
+    "true_hourly": {
+      "mile_cost_desk": "https://mile-cost-desk.github.io/mile_cost_desk",
+      "station_desk": "https://station-desk.github.io/station_desk"
+    }
   }
 }
